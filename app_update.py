@@ -441,7 +441,7 @@ st.markdown("""
     background: #f8fafc;
     border-radius: 6px;
     padding: 10px 14px;
-    margin-top: 80px;
+    margin-top: 8px;
     font-size: 12px;
     color: #6b7280;
     text-align: center;
@@ -611,7 +611,7 @@ st.markdown("""
 
 
 .tv-disclaimer {
-    font-size: 10px;
+    font-size: 8px;
     color: #64748B;
     line-height: 1.6;
     margin-top: 10px;
