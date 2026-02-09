@@ -611,7 +611,7 @@ st.markdown("""
 
 
 .tv-disclaimer {
-    font-size: 8px;
+    font-size: 6px;
     color: #64748B;
     line-height: 1.6;
     margin-top: 10px;
