@@ -611,7 +611,7 @@ st.markdown("""
 
 
 .tv-disclaimer {
-    font-size: 6px;
+    font-size: 8px;
     color: #64748B;
     line-height: 1.6;
     margin-top: 10px;
@@ -1162,7 +1162,7 @@ def render_tradingview_chart(symbol: str, height: int = 400):
         本页面行情图表由第三方数据服务提供，仅用于市场数据展示与可视化分析参考。<br>
         图表内容不构成任何买卖建议、价格预测或投资判断。<br>
         部分图表服务可能受网络环境或地区访问条件影响，如出现加载异常，请更换网络环境后重试。<br>
-        TradingView 为 TradingView, Inc. 的注册商标。本平台与 TradingView, Inc. 不存在合作、授权或隶属关系。<br>
+        本平台与 TradingView, Inc. 不存在合作、授权或隶属关系。<br>
     </div>
 
     """
