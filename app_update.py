@@ -1156,12 +1156,7 @@ def render_tradingview_chart(symbol: str, height: int = 400):
         "container_id": "tradingview_widget"
     }});
     </script>
-    
-    
-       # 行情图表由第三方提供，仅作为市场数据可视化参考。<br>
-       #  EigenFlow 不提供任何买卖建议或价格判断。<br>
-       #  TradingView® 为 TradingView, Inc. 的注册商标。<br>
-       #  本平台与 TradingView, Inc. 无合作、授权或隶属关系。<br>
+
     
     <div class="tv-disclaimer">
         本页面行情图表由第三方数据服务提供，仅用于市场数据展示与可视化分析参考。<br>
@@ -1173,6 +1168,11 @@ def render_tradingview_chart(symbol: str, height: int = 400):
     """
     components.html(tv_html, height=height + 130)
 
+
+# 行情图表由第三方提供，仅作为市场数据可视化参考。<br>
+#  EigenFlow 不提供任何买卖建议或价格判断。<br>
+#  TradingView® 为 TradingView, Inc. 的注册商标。<br>
+#  本平台与 TradingView, Inc. 无合作、授权或隶属关系。<br>
 
 def render_trial_chart():
     """渲染试用版图表"""
