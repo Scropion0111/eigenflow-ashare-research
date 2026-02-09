@@ -826,7 +826,8 @@ def render_disclaimer():
     st.markdown("""
     <div class="disclaimer-bar">
         EigenFlow 平台内容仅用于量化研究与市场信息参考，不构成任何投资建议或买卖依据。
-        金融市场存在风险，历史表现不代表未来结果，用户据此决策风险自担。
+        金融市场存在风险，
+        历史表现不代表未来结果，用户据此决策风险自担。
     </div>
     """, unsafe_allow_html=True)
 
