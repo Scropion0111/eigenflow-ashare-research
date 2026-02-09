@@ -441,7 +441,7 @@ st.markdown("""
     background: #f8fafc;
     border-radius: 6px;
     padding: 10px 14px;
-    margin-top: 8px;
+    margin-top: 80px;
     font-size: 12px;
     color: #6b7280;
     text-align: center;
