@@ -438,15 +438,19 @@ st.markdown("""
 
 /* 免责声明条 */
 .disclaimer-bar {
-    background: #f8f9fa;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin: 16px 0;
-    font-size: 0.7em;
-    color: #9ca3af;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #6b7280;
     text-align: center;
-    line-height: 1.7;
+    line-height: 1.6;
+
+    white-space: normal;
+    word-break: break-word;
 }
+
 
 /* 锁定屏幕 */
 .lock-screen {
@@ -600,21 +604,27 @@ st.markdown("""
 
 /* TradingView */
 .tv-container {
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 16px 0;
-    border: 1px solid #e5e7eb;
+    width: 100%;
+    min-height: 420px;
+    margin-bottom: 8px;
 }
 
+
 .tv-disclaimer {
-    font-size: 0.58em;
-    color: #9ca3af;
-    text-align: center;
-    padding: 10px;
-    background: #f9fafb;
-    margin-top: 8px;
-    line-height: 1.5;
+    font-size: 10px;
+    color: #64748B;
+    line-height: 1.6;
+    margin-top: 10px;
+    padding: 8px 10px;
+
+    /* 关键：避免被裁剪 */
+    white-space: normal;
+    word-break: break-word;
+
+    /* 如果被父容器裁掉 */
+    overflow: visible;
 }
+
 
 /* 卡片样式 */
 .info-card {
@@ -750,7 +760,7 @@ button[id^="trigger_"] {
     visibility: hidden !important;
     position: absolute !important;
     width: 1px !important;
-    height: 1px !important;
+    height:  auto;
     padding: 0 !important;
     margin: -1px !important;
     overflow: hidden !important;
@@ -801,19 +811,30 @@ def render_brand_header():
     """, unsafe_allow_html=True)
     
     # ===== 合规横幅 =====
+    ##         EigenFlow 为量化研究展示平台，内容仅用于市场行为研究与数据观察，
+    ##    不构成证券投资建议或任何交易指令。
     st.markdown('''
     <div class="compliance-banner">
-        EigenFlow 为量化研究展示平台，内容仅用于市场行为研究与数据观察，
-        不构成证券投资建议或任何交易指令。
+        EigenFlow 是一个基于量化模型的市场研究与数据分析平台，致力于提供系统化的风险状态和市场信号参考，帮助用户理解市场结构与风险变化。
+        本平台内容仅用于研究与信息参考，不构成任何投资建议或个股推荐。
     </div>
     ''', unsafe_allow_html=True)
 
 
 def render_disclaimer():
-    """渲染精简免责声明"""
+    """渲染精简免责声明"""          # 本平台仅供学术研究，不构成投资建议，不诱导交易行为
     st.markdown("""
     <div class="disclaimer-bar">
-        本平台仅供学术研究，不构成投资建议，不诱导交易行为
+
+        EigenFlow 提供的所有内容，包括但不限于市场数据、量化信号、模型结果、图表分析及文字说明，仅用于信息展示与学术研究参考。
+
+        本平台不提供任何证券投资建议、个股推荐、收益承诺或投资决策服务。平台内容不构成对任何金融产品的买卖意见或投资依据。
+        
+        金融市场存在风险，历史表现不代表未来收益。用户基于本平台信息进行的任何投资行为，风险与结果均由用户自行承担。
+        
+        部分数据来源于第三方公开信息或数据服务，平台不对其完整性、准确性或实时性作出保证。
+        
+        本平台为量化研究与数据分析工具，不构成投资咨询或资产管理服务。
     </div>
     """, unsafe_allow_html=True)
 
@@ -1143,13 +1164,22 @@ def render_tradingview_chart(symbol: str, height: int = 400):
         "container_id": "tradingview_widget"
     }});
     </script>
+    
+    
+       # 行情图表由第三方提供，仅作为市场数据可视化参考。<br>
+       #  EigenFlow 不提供任何买卖建议或价格判断。<br>
+       #  TradingView® 为 TradingView, Inc. 的注册商标。<br>
+       #  本平台与 TradingView, Inc. 无合作、授权或隶属关系。<br>
+    
     <div class="tv-disclaimer">
-        <strong>行情图表由第三方提供，仅作为市场数据可视化参考。</strong><br>
-        EigenFlow 不提供任何买卖建议或价格判断。<br>
-        TradingView® 为 TradingView, Inc. 的注册商标。本平台与 TradingView, Inc. 无合作、授权或隶属关系。
+        本页面行情图表由第三方数据服务提供，仅用于市场数据展示与可视化分析参考。<br>
+        图表内容不构成任何买卖建议、价格预测或投资判断。<br>
+        部分图表服务可能受网络环境或地区访问条件影响，如出现加载异常，请更换网络环境后重试。<br>
+        TradingView 为 TradingView, Inc. 的注册商标。本平台与 TradingView, Inc. 不存在合作、授权或隶属关系。<br>
     </div>
+
     """
-    components.html(tv_html, height=height + 70)
+    components.html(tv_html, height=height + 130)
 
 
 def render_trial_chart():
@@ -1219,7 +1249,7 @@ def render_support_page():
         <div class="info-card-text">
             <ul style="margin:8px 0; padding-left:16px;">
                 <li>微信：扫描下方二维码联系</li>
-                <li>Email：research@eigenflow.io</li>
+                <li>Email：research.eigenflow@gmail.com</li>
             </ul>
         </div>
     </div>
@@ -1229,25 +1259,16 @@ def render_support_page():
     col_qr1, col_qr2 = st.columns(2)
 
     with col_qr1:
-        st.markdown('<div class="qr-area">', unsafe_allow_html=True)
-        st.markdown("**💬 微信**")
-        try:
-            st.image("wechat_qr.png", width=140)
-        except:
-            st.info("添加 wechat_qr.png")
-        st.markdown('<div class="qr-label">扫码联系</div>', unsafe_allow_html=True)
-        st.markdown('</div>', unsafe_allow_html=True)
+
+        st.markdown("### 💬 微信咨询")
+        st.image("wechat_qr.png", width=180)
+        st.caption("扫码咨询详情")
 
     with col_qr2:
-        st.markdown('<div class="qr-area">', unsafe_allow_html=True)
-        st.markdown("**💳 支付宝**")
-        try:
-            st.image("alipay_qr.png", width=140)
-        except:
-            st.info("添加 alipay_qr.png")
-        st.markdown('<div class="qr-label">扫码支付</div>', unsafe_allow_html=True)
-        st.markdown('</div>', unsafe_allow_html=True)
-
+        st.markdown("### 💳 支付宝付款")
+        st.image("alipay_qr.png", width=180)
+        st.caption("付款备注：邮箱或微信号")
+        st.caption("付款后联系开通，获取Access Key解锁模型输出")
     st.markdown("---")
     
     # ========== 法务与语言威慑 ==========
@@ -1365,10 +1386,12 @@ def page_signal_list(key_mask: str):
     <div class="footer-legal">
         <div class="footer-title">使用声明</div>
         <div class="footer-content">
-            本页面展示内容为量化模型计算结果，仅供研究参考，不作为任何投资决策依据。<br>
+            本本平台展示的市场状态或模型结果来源于历史数据与统计方法，不代表未来市场走势，仅供研究参考，不作为任何投资决策依据。<br>
+            模型结果可能存在失效风险、参数偏差或市场环境变化带来的不确定性，用户应基于自身风险承受能力独立决策并自行承担投资风险。<br>
             本平台内容仅供个人研究与学习使用，禁止二次传播、转售或公开发布。<br>
             严禁任何形式的商业化使用或二次收费。<br>
             如发现违规行为，平台有权终止访问授权并保留追责权利。
+            
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -1611,7 +1634,8 @@ def main():
             ">
                 <div style="font-size: 48px; margin-bottom: 12px;">🔒</div>
                 <h3 style="color: #b91c1c; margin-bottom: 8px;">行情视图需解锁后查看</h3>
-                <p style="color: #dc2626;">请先获取 Access Key</p>
+                <h3 style="color: #b91c1c; margin-bottom: 8px;">详情请点击“支持订阅”界面</h3>
+                <h4 style="color: #F59E0B;">请先获取 Access Key</h4>
             </div>
             ''', unsafe_allow_html=True)
             
